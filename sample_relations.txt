@@ -1,0 +1,35 @@
+Employees (EID, Name, Age) = {
+  E1, John, 32
+  E2, Alice, 28
+  E3, Bob, 29
+}
+
+Departments (DID, Dept) = {
+  D1, Sales
+  D2, HR
+}
+
+EmpDept (EID, DID) = {
+  E1, D1
+  E2, D2
+  E3, D2
+}
+
+# --- BASIC SELECTION / PROJECTION ---
+# Query: project Name ( select Age > 29 ( Employees ) )
+# Query: project Name,Age ( select Age >= 28 and Age < 32 ( Employees ) )
+# Query: project EID ( select Name = 'Alice' or Name = "Bob" ( Employees ) )
+
+# --- JOINS ---
+# Left-nested (works now that grouping parens are supported)
+# Query: project Name,Dept ( join ( join Employees , EmpDept on EID = EID ) , Departments on DID = DID )
+
+# --- SET OPERATIONS (schemas must match exactly) ---
+# Union (dedup)
+# Query: union( project Name,Age ( Employees ) , project Name,Age ( select Age > 29 ( Employees ) ) )
+
+# Intersect
+# Query: intersect( project Name ( Employees ) , project Name ( select Age > 29 ( Employees ) ) )
+
+# Minus (set difference)
+Query: minus( project Name ( Employees ) , project Name ( select Age > 29 ( Employees ) ) )
