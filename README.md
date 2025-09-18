@@ -1,5 +1,4 @@
 Name: Ahmed Al-obaidi
-ID:101259592
 COURSE: COMP 3005
 
 # Relational Algebra Query Processor (from scratch)
